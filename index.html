@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Andri Rosdiana Meitulasi - CV Lamaran Kerja (Cetak 1 Hal)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', sans-serif;
+            padding: 20px 16px;
+            color: #1e2a3e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container seperti kertas A4 dengan ukuran standar */
+        .cv-container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        /* Header tetap proporsional */
+        .cv-header {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1b4a6e 100%);
+            padding: 24px 32px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .title-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+        }
+
+        .title-section p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        /* Area foto dengan dukungan PNG/jpg */
+        .photo-frame {
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-placeholder {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .photo-placeholder i {
+            font-size: 55px;
+            color: #2c5a7a;
+        }
+
+        .photo-placeholder span {
+            font-size: 9px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-radius: 20px;
+            padding: 2px 6px;
+            position: absolute;
+            bottom: 5px;
+            background: #0f2b3dcc;
+        }
+
+        .actual-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 2 kolom seimbang */
+        .cv-body {
+            display: grid;
+            grid-template-columns: 34% 66%;
+        }
+
+        .sidebar {
+            background: #f8fafc;
+            padding: 24px 20px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .main-content {
+            padding: 24px 28px;
+            background: white;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #0f3b5c;
+            border-left: 3px solid #1e6f9f;
+            padding-left: 12px;
+            margin-bottom: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+        }
+
+        .info-item i {
+            width: 24px;
+            font-size: 0.9rem;
+            color: #1e6f9f;
+        }
+
+        .pendidikan-item,
+        .pengalaman-item {
+            margin-bottom: 14px;
+        }
+
+        .pendidikan-item h4,
+        .pengalaman-item h4 {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+            color: #0c4a6e;
+        }
+
+        .tahun {
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: #e2edf2;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin: 0 4px 6px 0;
+            color: #0f3b5c;
+        }
+
+        hr {
+            margin: 12px 0;
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .signature {
+            margin-top: 12px;
+            text-align: right;
+            font-size: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.75rem;
+        }
+
+        .note-text {
+            font-size: 0.7rem;
+            color: #4a627a;
+            line-height: 1.4;
+        }
+
+        .print-btn {
+            text-align: right;
+            max-width: 1100px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .btn-print {
+            background: #1e4663;
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-print:hover {
+            background: #0f3450;
+        }
+
+        /* Custom info untuk upload PNG */
+        .photo-note {
+            max-width: 1100px;
+            margin: 12px auto 0;
+            font-size: 12px;
+            background: #eef2f5;
+            padding: 6px 12px;
+            border-radius: 40px;
+            text-align: center;
+            color: #1e4663;
+        }
+
+        /* === PENTING: ATUR CETAK 1 HALAMAN === */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .print-btn,
+            .photo-note {
+                display: none;
+            }
+
+            .cv-container {
+                max-width: 100%;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .cv-body,
+            .sidebar,
+            .main-content,
+            .cv-header,
+            .section,
+            .photo-frame {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .cv-container,
+            .cv-body,
+            .main-content,
+            .sidebar {
+                break-before: avoid;
+                break-after: avoid;
+            }
+
+            html,
+            body {
+                height: auto;
+                overflow: visible;
+            }
+
+            /* penyesuaian skala agar 1 halaman A4 */
+            body {
+                zoom: 94%;
+            }
+
+            .cv-header {
+                padding: 16px 24px;
+            }
+
+            .sidebar,
+            .main-content {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .cv-body {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .title-section p {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="print-btn">
+        <button class="btn-print" onclick="window.print();"><i class="fas fa-print"></i> Cetak / Simpan PDF (1
+            Halaman)</button>
+    </div>
+
+    <div class="cv-container">
+        <div class="cv-header">
+            <div class="title-section">
+                <h1>Andri Rosdiana Meitulasi</h1>
+                <p><i class="fas fa-map-marker-alt"></i> Babakan Kaler RT002/007, Sambongpari, Mangkubumi, Tasikmalaya
+                </p>
+                <p><i class="fas fa-phone-alt"></i> 082321166191 &nbsp;|&nbsp; <i class="fas fa-envelope"></i>
+                    andrirosdiana001@gmail.com</p>
+                <p><i class="fas fa-calendar-alt"></i> Lahir: Tasikmalaya, 1 Mei 1991 (35 th) &nbsp;| NIK:
+                    3278050105910002</p>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder" id="photoUploadArea">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Klik ganti foto PNG</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cv-body">
+            <!-- SIDEBAR KIRI -->
+            <div class="sidebar">
+                <div class="section">
+                    <div class="section-title">Profil</div>
+                    <div class="info-item"><i class="fas fa-venus-mars"></i> Laki-laki, Islam</div>
+                    <div class="info-item"><i class="fas fa-id-card"></i> SIM C & SKCK berlaku</div>
+                    <div class="info-item"><i class="fas fa-briefcase"></i> Pengalaman Apotek & Umum</div>
+                    <div class="info-item"><i class="fas fa-tasks"></i> Jujur, Teliti, Komunikatif</div>
+                </div>
+                <div class="section">
+                    <div class="section-title">Dokumen</div>
+                    <div class="info-item"><i class="fas fa-graduation-cap"></i> Ijazah SMA IPS (2012)</div>
+                    <div class="info-item"><i class="fas fa-shield-alt"></i> SKCK Polsek Mangkubumi</div>
+                    <div class="info-item"><i class="fas fa-motorcycle"></i> SIM C (Beraku SD/01-05-2024)</div>
+                </div>
+                <div class="section">
+                    <div class="section-title">Keahlian</div>
+                    <span class="skill-badge">Administrasi</span>
+                    <span class="skill-badge">Pelayanan Apotek</span>
+                    <span class="skill-badge">Komunikasi</span>
+                    <span class="skill-badge">Kerja Tim</span>
+                </div>
+                <div class="section">
+                    <div class="section-title">Info Lain</div>
+                    <div class="info-item"><i class="fas fa-church"></i> Islam</div>
+                    <div class="info-item"><i class="fas fa-flag"></i> Indonesia</div>
+                    <div class="info-item"><i class="fas fa-ruler"></i> 165 cm, sehat</div>
+                    <div class="info-item"><i class="fas fa-language"></i> Indonesia (aktif)</div>
+                </div>
+            </div>
+
+            <!-- MAIN KANAN -->
+            <div class="main-content">
+                <div class="section">
+                    <div class="section-title">Pendidikan</div>
+                    <div class="pendidikan-item">
+                        <h4>SMA Muhammadiyah 1 Tasikmalaya</h4>
+                        <div class="tahun">2011-2012 | Jurusan IPS</div>
+                        <p class="note-text">Rata-rata UN 7.7, nilai unggul Matematika & Inggris.</p>
+                    </div>
+                    <div class="pendidikan-item">
+                        <h4>SMP N 3 Tasikmalaya</h4>
+                        <div class="tahun">2008-2011</div>
+                    </div>
+                    <div class="pendidikan-item">
+                        <h4>SPM Padajaran Tasikmalaya</h4>
+                        <div class="tahun">2005-2006</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Pengalaman Kerja</div>
+                    <div class="pengalaman-item">
+                        <h4>Pembantu Umum - Apotek Istiqomah</h4>
+                        <div class="tahun">Agustus 2013 – Desember 2014</div>
+                        <p>Administrasi stok, pelayanan pasien, pencatatan resep, kinerja baik berdasarkan surat
+                            referensi.</p>
+                    </div>
+                    <div class="pengalaman-item">
+                        <h4>Karyawan Apotek Bina Sehat</h4>
+                        <div class="tahun">2012 – 2013</div>
+                        <p>Dukungan administrasi dan operasional apotek, pelayanan obat, pengelolaan stok obat.</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Nilai Akademik</div>
+                    <div class="grid-2col">
+                        <div><strong>UN:</strong> Matematika 9.5, Inggris 9.0, Sosiologi 7.8, Rata2 7.7</div>
+                        <div><strong>Sekolah:</strong> Agama 8.08, Penjas 8.04, Rata2 7.33</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Tujuan & Surat Lamaran</div>
+                    <p class="note-text">Berdasarkan surat lamaran 4 Mei 2026, saya bermaksud mengembangkan karir
+                        sebagai karyawan tetap. Memiliki SKCK, SIM C, KTP, ijazah, dan siap bekerja segera. Dapat
+                        diandalkan, jujur, dan bertanggung jawab. Referensi kerja dari Apotek Istiqomah tersedia.</p>
+                    <hr>
+                    <ul style="margin-left: 18px; font-size: 0.7rem; color: #2c3e50; line-height: 1.5;">
+                        <li>SKCK No: SKCK/YANMAS/273/V/2021 (berlaku 6 bln) & masih diperpanjang</li>
+                        <li>SIM C terbit Kapolresta Tasikmalaya, masa berlaku 2024-2029</li>
+                        <li>Bersedia bergabung segera setelah diterima</li>
+                    </ul>
+                </div>
+
+                <div class="signature">
+                    Hormat saya,<br><strong>Andri Rosdiana Meitulasi</strong><br>Tasikmalaya, 6 Mei 2026
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="photo-note">
+        <i class="fas fa-camera"></i> 📸 Klik pada area foto bulat → upload foto PNG / JPG (hasil cetak <strong>1
+            halaman penuh</strong>)
+    </div>
+
+    <script>
+        (function () {
+            // Membuat upload foto dengan dukungan PNG (format png, jpg, jpeg, webp)
+            const photoDiv = document.getElementById('photoUploadArea');
+            if (!photoDiv) return;
+
+            // styling tambahan biar user experience jelas
+            photoDiv.style.cursor = 'pointer';
+            photoDiv.style.position = 'relative';
+
+            // buat input file yang tersembunyi
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/png, image/jpeg, image/jpg, image/webp';
+            fileInput.style.display = 'none';
+            document.body.appendChild(fileInput);
+
+            // Hilangkan teks sebelumnya jika ada span lama, kita akan atur agar lebih rapih
+            // namun kita akan mempertahankan placeholder minimal
+            const existingSpan = photoDiv.querySelector('span');
+            if (existingSpan) {
+                existingSpan.style.backgroundColor = 'rgba(15,43,61,0.8)';
+                existingSpan.style.borderRadius = '16px';
+                existingSpan.style.fontSize = '9px';
+                existingSpan.style.padding = '2px 6px';
+                existingSpan.style.bottom = '5px';
+            }
+
+            // Fungsi untuk mereset tampilan foto
+            function setPhotoImage(imgDataUrl) {
+                // Hapus semua konten di dalam placeholder, ganti dengan gambar
+                photoDiv.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = imgDataUrl;
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '50%';
+                img.style.display = 'block';
+                img.alt = 'Foto Profil';
+                photoDiv.appendChild(img);
+                // tambahkan sedikit tooltip opsional
+                photoDiv.title = "Klik untuk ganti foto";
+            }
+
+            // Event klik untuk membuka file browser
+            photoDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                fileInput.click();
+            });
+
+            // Ketika file dipilih
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                // Validasi tipe file (menerima PNG, JPG, JPEG, WEBP)
+                const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert("Mohon pilih file foto dalam format PNG, JPG, atau WEBP.");
+                    fileInput.value = ''; // reset
+                    return;
+                }
+
+                // Batasi ukuran file maksimal 3MB agar performa baik
+                if (file.size > 3 * 1024 * 1024) {
+                    alert("Ukuran foto terlalu besar (maksimal 3MB). Silakan kompres atau pilih foto lain.");
+                    fileInput.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const result = ev.target.result;
+                    setPhotoImage(result);
+                    // Simpan ke localStorage opsional: agar foto tetap ada jika refresh (opsional tapi bagus)
+                    try {
+                        localStorage.setItem('cv_photo_andri', result);
+                    } catch (e) { console.warn(e); }
+                };
+                reader.onerror = function () {
+                    alert("Gagal membaca file. Silakan coba lagi.");
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Cek apakah ada foto sebelumnya yang tersimpan di localStorage, jika ada muat ulang (berguna untuk mempertahankan foto)
+            try {
+                const savedPhoto = localStorage.getItem('cv_photo_andri');
+                if (savedPhoto && savedPhoto.startsWith('data:image')) {
+                    // Jika placeholder masih memiliki icon dan span, hapus lalu set foto
+                    // kita cek apakah didalam photoDiv terdapat img? jika tidak ada, muat foto lama
+                    const hasImg = photoDiv.querySelector('img');
+                    if (!hasImg) {
+                        setPhotoImage(savedPhoto);
+                    }
+                }
+            } catch (e) { }
+
+            // Tambahan: jika ingin reset foto melalui double-click? optional, tidak diterapkan agar sederhana.
+            // Namun untuk kemudahan, user bisa mengganti kapan saja.
+            // Agar foto benar2 support PNG, tampilkan dengan baik.
+        })();
+    </script>
+
+    <!-- tambahan CSS untuk memastikan foto lingkaran tetap rapi -->
+    <style>
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .photo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2fa;
+        }
+
+        @media print {
+            .photo-placeholder img {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            /* memastikan tidak ada pemotongan area foto */
+            .cv-header {
+                break-inside: avoid;
+            }
+        }
+
+        .btn-print i {
+            margin-right: 5px;
+        }
+
+        .note-text,
+        li {
+            font-size: 0.72rem;
+        }
+
+        .pengalaman-item p,
+        .pendidikan-item p {
+            font-size: 0.7rem;
+            color: #2d3e5c;
+        }
+
+        .info-item {
+            word-break: break-word;
+        }
+
+        .sidebar .skill-badge {
+            background: #dee9f0;
+        }
+
+        .cv-container {
+            transition: all 0.2s;
+        }
+    </style>
+
+    <!-- inline script tambahan: memastikan pada cetak, foto bisa tercetak sempurna -->
+    <script>
+        (function printCompatibility() {
+            // memastikan foto tetap proporsional saat print tanpa distorsi
+            if (window.matchMedia) {
+                const mediaQueryList = window.matchMedia('print');
+                mediaQueryList.addListener(function (mql) {
+                    if (mql.matches) {
+                        // kecil kemungkinan tapi pastikan image tetap cover
+                        let imgs = document.querySelectorAll('.photo-placeholder img');
+                        imgs.forEach(img => {
+                            img.style.objectFit = 'cover';
+                        });
+                    }
+                });
+            }
+        })();
+    </script>
+
+</body>
+
+</html>
